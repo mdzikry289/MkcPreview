@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Member — Makeupuccino</title><meta name="description" content="Member Area Makeupuccino — poin, transaksi, dan reward member.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/member.css"></head>
+<body class="member-body" data-member-page="dashboard"><header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brandmark"><img src="assets/logo-pink.png" alt="Makeupuccino"></a>
+    <nav class="desktop-nav" aria-label="Navigasi utama"><a class="nav-link active" href="index.html">Home</a><a class="nav-link " href="brands.html">Our Brands</a><a class="nav-link " href="stores.html">Our Stores</a><a class="nav-link " href="beauty-classes.html">Beauty Classes</a><a class="nav-link " href="events.html">Events</a><a class="nav-link " href="articles.html">Beauty Journal</a><a class="nav-link " href="gallery.html">Gallery</a><a class="nav-link " href="about-us.html">About Us</a></nav>
+    <div class="nav-actions">
+      <a href="member.html" class="member-link">Member Area <span>↗</span></a>
+      <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigasi mobile"><a href="index.html" class="mobile-link active">Home</a><a href="brands.html" class="mobile-link ">Our Brands</a><a href="stores.html" class="mobile-link ">Our Stores</a><a href="beauty-classes.html" class="mobile-link ">Beauty Classes</a><a href="events.html" class="mobile-link ">Events</a><a href="articles.html" class="mobile-link ">Beauty Journal</a><a href="gallery.html" class="mobile-link ">Gallery</a><a href="about-us.html" class="mobile-link ">About Us</a>
+    <a href="contact.html" class="mobile-link">Contact</a>
+    <a href="member.html" class="mobile-member">Member Area ↗</a>
+  </nav>
+</header><main>
+<section class="member-shell"><div class="wrap member-layout">
+<aside class="member-sidebar"><div class="member-mini"><div class="member-avatar">SA</div><div><strong>Sarah Amelia</strong><small>Gold Member · MKC-000128</small></div></div>
+<nav class="member-menu" aria-label="Navigasi member">
+<a class="active" href="member-dashboard.html">▦ &nbsp;Dashboard</a>
+<a class="" href="member-shopping.html">▤ &nbsp;Riwayat Belanja</a>
+<a class="" href="member-points.html">✧ &nbsp;Poin & Rewards</a>
+<a class="" href="member-profile.html">♙ &nbsp;Profil Saya</a>
+<button onclick="memberLogout()">↪ &nbsp;Logout</button>
+</nav></aside><div class="member-main">
+ <div class="member-topline"><div><span class="eyebrow">Member dashboard</span><h1>Hi, <span id="memberName">Sarah Amelia</span> 👋</h1><p>Ini ringkasan aktivitas membership kamu.</p></div><select class="member-period" id="dashboardPeriod" onchange="renderDashboard()"><option value="1">30 hari terakhir</option><option value="3" selected>3 bulan terakhir</option><option value="6">6 bulan terakhir</option><option value="12">12 bulan terakhir</option><option value="all">Semua periode</option></select></div>
+ <div class="member-grid member-stats">
+  <div class="member-card member-stat points-balance"><div class="stat-icon">✧</div><div class="stat-label">Saldo Poin</div><strong data-point-balance>4.250 pts</strong><small>Poin tersedia</small></div>
+  <div class="member-card member-stat"><div class="stat-icon">♛</div><div class="stat-label">Membership Tier</div><strong>Gold</strong><small>Member sejak 2023</small></div>
+  <div class="member-card member-stat"><div class="stat-icon">▤</div><div class="stat-label">Total Belanja</div><strong id="periodSpend">Rp0</strong><small id="periodCount">0 transaksi</small></div>
+  <div class="member-card member-stat"><div class="stat-icon">＋</div><div class="stat-label">Poin dari Belanja</div><strong id="periodPoints">0 pts</strong><small>Sesuai periode pilihan</small></div>
+ </div>
+ <div class="member-grid" style="grid-template-columns:1.2fr .8fr">
+  <div class="member-card member-tier"><div class="tier-label">Your membership level</div><div class="tier-name">GOLD MEMBER ✦</div><div style="font-size:12px;color:#ffe8f1">Terus kumpulkan transaksi untuk mencapai Platinum.</div><div class="tier-progress"><span></span></div><div class="tier-meta"><span>Belanja 1 tahun: Rp12.500.000</span><span>68% menuju Platinum*</span></div><p style="font-size:9px;color:#ffe8f1;margin:13px 0 0">*Progress ilustratif untuk demo; aturan tier dan nominal target perlu dikonfirmasi.</p></div>
+  <div class="member-card"><div class="tier-label" style="color:var(--m-deep)">Reward balance</div><div style="font-size:34px;font-weight:900;color:var(--m-deep);margin:9px 0">4.250 pts</div><p style="font-size:11px;color:var(--m-muted)">Poin dapat ditukar dengan voucher reward yang tersedia.</p><a class="member-btn" href="member-points.html">Lihat reward ↗</a></div>
+ </div>
+ <div class="member-section-head"><h2>Transaksi terbaru</h2><a href="member-shopping.html">Lihat semua transaksi →</a></div>
+ <div class="member-card member-table-wrap"><table class="member-table"><thead><tr><th>Tanggal</th><th>Invoice / Store</th><th>Produk</th><th>Qty</th><th>Total</th><th>Poin</th></tr></thead><tbody id="recentPurchases"></tbody></table></div>
+ <p class="member-notice">Seluruh nama, transaksi, nominal, poin, dan tier pada halaman ini merupakan data dummy untuk demonstrasi. Bukan data pelanggan Makeupuccino yang sebenarnya.</p>
+</div></div></section>
+</main><footer class="site-footer">
+ <div class="footer-top wrap">
+  <div class="footer-brand">
+   <img src="assets/logo-putih.png" alt="Makeupuccino">
+   <p>Destinasi kecantikan untuk menemukan produk, inspirasi, pengalaman, dan komunitas beauty.</p>
+  </div>
+  <div><h4>Explore</h4><a href="brands.html">Our Brands</a><a href="stores.html">Our Stores</a><a href="beauty-classes.html">Beauty Classes</a><a href="events.html">Events</a></div>
+  <div><h4>Discover</h4><a href="articles.html">Beauty Journal</a><a href="gallery.html">Gallery</a><a href="about-us.html">About Us</a><a href="contact.html">Contact</a></div>
+  <div><h4>Connect</h4><a href="https://instagram.com/makeupuccino" target="_blank" rel="noopener">Instagram ↗</a><a href="https://tiktok.com/@makeupuccino" target="_blank" rel="noopener">TikTok ↗</a><a href="member.html">Member Area</a></div>
+ </div>
+ <div class="footer-bottom wrap"><span>© 2026 Makeupuccino. All rights reserved.</span><span>Beauty, community & experience.</span></div>
+</footer><script src="assets/site.js"></script><script src="assets/member.js"></script></body></html>

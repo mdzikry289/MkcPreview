@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beauty Class Registration — Makeupuccino</title>
+<meta name="description" content="Daftar Beauty Class PCA dan PFA Makeupuccino melalui WhatsApp.">
+<meta name="theme-color" content="#fff0f6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brandmark"><img src="assets/logo-pink.png" alt="Makeupuccino"></a>
+    <nav class="desktop-nav" aria-label="Navigasi utama">
+      <a class="nav-link" href="index.html">Home</a><a class="nav-link" href="brands.html">Our Brands</a>
+      <a class="nav-link" href="stores.html">Our Stores</a><a class="nav-link active" href="beauty-classes.html">Beauty Classes</a>
+      <a class="nav-link" href="events.html">Events</a><a class="nav-link" href="articles.html">Beauty Journal</a>
+      <a class="nav-link" href="gallery.html">Gallery</a><a class="nav-link" href="about-us.html">About Us</a>
+    </nav>
+    <div class="nav-actions"><a href="member.html" class="member-link">Member Area <span>↗</span></a>
+      <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false" onclick="toggleMenu()">☰</button></div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigasi mobile">
+    <a href="index.html" class="mobile-link">Home</a><a href="brands.html" class="mobile-link">Our Brands</a>
+    <a href="stores.html" class="mobile-link">Our Stores</a><a href="beauty-classes.html" class="mobile-link active">Beauty Classes</a>
+    <a href="events.html" class="mobile-link">Events</a><a href="articles.html" class="mobile-link">Beauty Journal</a>
+    <a href="gallery.html" class="mobile-link">Gallery</a><a href="about-us.html" class="mobile-link">About Us</a>
+    <a href="contact.html" class="mobile-link">Contact</a><a href="member.html" class="mobile-member">Member Area ↗</a>
+  </nav>
+</header>
+
+<main>
+<section class="page-hero"><div class="wrap">
+  <div class="breadcrumbs"><a href="index.html">Home</a> / Beauty Classes</div>
+  <span class="eyebrow">Makeupuccino Academy</span>
+  <h1>Learn, explore & glow.</h1>
+  <p class="lead">Temukan pengalaman belajar kecantikan bersama Makeupuccino. Pilih program PCA atau PFA, isi formulir, lalu lanjutkan pendaftaran melalui WhatsApp.</p>
+  <a class="btn" href="#registration">Daftar Beauty Class ↓</a>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><div><span class="eyebrow">Class programs</span><h2>Pilih kelas yang kamu minati.</h2></div>
+    <p>Informasi jadwal, biaya, dan ketersediaan kelas dapat dikonfirmasi langsung kepada admin melalui WhatsApp.</p>
+  </div>
+  <div class="grid grid-2">
+    <article class="card">
+      <img class="card-image" src="assets/makeup-class.png" alt="Beauty class Makeupuccino">
+      <div class="card-body"><span class="tag">Program 01</span><h3>PCA</h3>
+        <p>Pilih program PCA dan kirim minat pendaftaranmu kepada tim Makeupuccino.</p>
+        <a class="text-link" href="#registration" data-select-class="PCA">Daftar PCA →</a>
+      </div>
+    </article>
+    <article class="card">
+      <img class="card-image" src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=85" alt="Beauty learning session">
+      <div class="card-body"><span class="tag">Program 02</span><h3>PFA</h3>
+        <p>Pilih program PFA dan sampaikan data pendaftaranmu melalui WhatsApp.</p>
+        <a class="text-link" href="#registration" data-select-class="PFA">Daftar PFA →</a>
+      </div>
+    </article>
+  </div>
+  <p class="muted" style="font-size:11px;margin-top:18px">Detail program, jadwal, harga, dan kuota akan dikonfirmasi admin. Halaman ini belum menampilkan jadwal resmi.</p>
+</div></section>
+
+<section class="section soft" id="registration"><div class="wrap grid grid-2">
+  <div>
+    <span class="eyebrow">Registration</span><h2>Daftar Beauty Class.</h2>
+    <p class="lead">Isi data berikut. Setelah menekan tombol, WhatsApp akan terbuka dengan pesan pendaftaran yang sudah disiapkan.</p>
+    <ul class="check-list"><li>Pilih program PCA atau PFA</li><li>Masukkan kontak yang bisa dihubungi</li><li>Admin akan membantu konfirmasi jadwal dan detail kelas</li></ul>
+    <div class="notice">Pendaftaran belum otomatis mengunci slot atau mengonfirmasi pembayaran. Status peserta tetap menunggu konfirmasi admin.</div>
+  </div>
+  <form class="form-card" id="beautyClassForm">
+    <div class="field"><label for="bc-name">Nama lengkap *</label><input id="bc-name" name="name" required autocomplete="name" placeholder="Nama lengkap"></div>
+    <div class="field"><label for="bc-phone">Nomor WhatsApp peserta *</label><input id="bc-phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="Contoh: 081234567890"></div>
+    <div class="field"><label for="bc-email">Email</label><input id="bc-email" name="email" type="email" autocomplete="email" placeholder="nama@email.com"></div>
+    <div class="field"><label for="bc-class">Program yang dipilih *</label><select id="bc-class" name="class" required><option value="">Pilih program</option><option value="PCA">PCA</option><option value="PFA">PFA</option></select></div>
+    <div class="field"><label for="bc-schedule">Jadwal yang diminati</label><select id="bc-schedule" name="schedule"><option value="Mohon info jadwal terbaru">Mohon info jadwal terbaru</option><option value="Fleksibel">Fleksibel</option></select></div>
+    <div class="field"><label for="bc-count">Jumlah peserta</label><select id="bc-count" name="count"><option value="1 orang">1 orang</option><option value="2 orang">2 orang</option><option value="3 orang">3 orang</option><option value="4 orang">4 orang</option><option value="5 orang atau lebih">5 orang atau lebih</option></select></div>
+    <div class="field"><label for="bc-note">Catatan tambahan</label><textarea id="bc-note" name="note" placeholder="Tulis pertanyaan atau informasi tambahan (opsional)"></textarea></div>
+    <button class="btn" type="submit">Lanjutkan pendaftaran via WhatsApp ↗</button>
+    <p class="form-result notice" id="bc-feedback" role="status" hidden></p>
+    <p class="muted" style="font-size:10px;margin:12px 0 0">Dengan melanjutkan, data yang diisi akan dimasukkan ke dalam pesan WhatsApp untuk admin.</p>
+  </form>
+</div></section>
+</main>
+
+<footer class="site-footer">
+ <div class="footer-top wrap">
+  <div class="footer-brand"><img src="assets/logo-putih.png" alt="Makeupuccino"><p>Destinasi kecantikan untuk menemukan produk, inspirasi, pengalaman, dan komunitas beauty.</p></div>
+  <div><h4>Explore</h4><a href="brands.html">Our Brands</a><a href="stores.html">Our Stores</a><a href="beauty-classes.html">Beauty Classes</a><a href="events.html">Events</a></div>
+  <div><h4>Discover</h4><a href="articles.html">Beauty Journal</a><a href="gallery.html">Gallery</a><a href="about-us.html">About Us</a><a href="contact.html">Contact</a></div>
+  <div><h4>Connect</h4><a href="https://instagram.com/makeupuccino" target="_blank" rel="noopener">Instagram ↗</a><a href="https://tiktok.com/@makeupuccino" target="_blank" rel="noopener">TikTok ↗</a><a href="member.html">Member Area</a></div>
+ </div>
+ <div class="footer-bottom wrap"><span>© 2026 Makeupuccino. All rights reserved.</span><span>Beauty, community & experience.</span></div>
+</footer>
+<script src="assets/site.js"></script>
+<script src="assets/beauty-classes.js"></script>
+</body></html>

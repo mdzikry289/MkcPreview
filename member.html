@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Member Area Login — Makeupuccino</title><meta name="description" content="Member Area Makeupuccino — poin, transaksi, dan reward member.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/member.css"></head>
+<body class="member-body"><header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brandmark"><img src="assets/logo-pink.png" alt="Makeupuccino"></a>
+    <nav class="desktop-nav" aria-label="Navigasi utama"><a class="nav-link active" href="index.html">Home</a><a class="nav-link " href="brands.html">Our Brands</a><a class="nav-link " href="stores.html">Our Stores</a><a class="nav-link " href="beauty-classes.html">Beauty Classes</a><a class="nav-link " href="events.html">Events</a><a class="nav-link " href="articles.html">Beauty Journal</a><a class="nav-link " href="gallery.html">Gallery</a><a class="nav-link " href="about-us.html">About Us</a></nav>
+    <div class="nav-actions">
+      <a href="member.html" class="member-link">Member Area <span>↗</span></a>
+      <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigasi mobile"><a href="index.html" class="mobile-link active">Home</a><a href="brands.html" class="mobile-link ">Our Brands</a><a href="stores.html" class="mobile-link ">Our Stores</a><a href="beauty-classes.html" class="mobile-link ">Beauty Classes</a><a href="events.html" class="mobile-link ">Events</a><a href="articles.html" class="mobile-link ">Beauty Journal</a><a href="gallery.html" class="mobile-link ">Gallery</a><a href="about-us.html" class="mobile-link ">About Us</a>
+    <a href="contact.html" class="mobile-link">Contact</a>
+    <a href="member.html" class="mobile-member">Member Area ↗</a>
+  </nav>
+</header><main>
+<section class="member-login-wrap"><div class="wrap member-login-grid">
+ <div class="member-login-copy"><span class="eyebrow">Makeupuccino membership</span><h1 style="font-size:clamp(42px,5vw,64px)">Your beauty perks,<br><em style="font-style:normal;color:var(--pink)">all in one place.</em></h1>
+ <p class="lead">Pantau poin, tier membership, riwayat belanja, dan penukaran reward dalam satu dashboard.</p>
+ <div class="stat-row" style="max-width:420px"><div class="stat"><strong>Points</strong><span>Pantau saldo poin</span></div><div class="stat"><strong>Rewards</strong><span>Tukar benefit</span></div><div class="stat"><strong>History</strong><span>Riwayat belanja</span></div></div>
+ </div>
+ <form class="member-login-card" onsubmit="memberLogin(event)"><span class="eyebrow">Member sign in</span><h2>Welcome back!</h2><p>Masuk menggunakan akun demo untuk melihat simulasi Member Area.</p>
+  <div class="member-field"><label for="memberEmail">Email</label><input id="memberEmail" type="email" autocomplete="username" required value="member@makeupuccino.com"></div>
+  <div class="member-field"><label for="memberPassword">Password</label><input id="memberPassword" type="password" autocomplete="current-password" required value="member123"></div>
+  <div id="loginError" class="member-alert error" hidden></div><button class="member-btn" type="submit" style="width:100%;padding:14px">Login ke Member Area ↗</button>
+  <div class="demo-credentials"><strong>Dummy account</strong><br>Email: member@makeupuccino.com<br>Password: member123</div>
+  <p class="member-notice">Demo frontend saja. Login disimpan di browser menggunakan localStorage dan tidak terhubung ke CRM atau database.</p>
+ </form>
+</div></section>
+</main><footer class="site-footer">
+ <div class="footer-top wrap">
+  <div class="footer-brand">
+   <img src="assets/logo-putih.png" alt="Makeupuccino">
+   <p>Destinasi kecantikan untuk menemukan produk, inspirasi, pengalaman, dan komunitas beauty.</p>
+  </div>
+  <div><h4>Explore</h4><a href="brands.html">Our Brands</a><a href="stores.html">Our Stores</a><a href="beauty-classes.html">Beauty Classes</a><a href="events.html">Events</a></div>
+  <div><h4>Discover</h4><a href="articles.html">Beauty Journal</a><a href="gallery.html">Gallery</a><a href="about-us.html">About Us</a><a href="contact.html">Contact</a></div>
+  <div><h4>Connect</h4><a href="https://instagram.com/makeupuccino" target="_blank" rel="noopener">Instagram ↗</a><a href="https://tiktok.com/@makeupuccino" target="_blank" rel="noopener">TikTok ↗</a><a href="member.html">Member Area</a></div>
+ </div>
+ <div class="footer-bottom wrap"><span>© 2026 Makeupuccino. All rights reserved.</span><span>Beauty, community & experience.</span></div>
+</footer><script src="assets/site.js"></script><script src="assets/member.js"></script></body></html>
