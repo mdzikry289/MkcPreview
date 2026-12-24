@@ -1,55 +1,44 @@
-MAKEUPUCCINO WEBSITE — HTML PROTOTYPE
+MAKEUPUCCINO WEBSITE — HTML PROTOTYPE (MOCKUP UPDATE)
 
 CARA MENJALANKAN
 1. Extract ZIP.
 2. Buka folder hasil extract.
-3. Double-click index.html atau jalankan local server:
-   python3 -m http.server 8000
+3. Double-click index.html atau jalankan: python3 -m http.server 8000
 4. Buka http://localhost:8000
 
-HALAMAN
-- index.html (Home)
-- brands.html (Our Brands)
-- stores.html (Our Stores)
-- beauty-classes.html
-- events.html
-- warehouse-sale.html (campaign landing page)
-- articles.html
-- article-detail.html
-- gallery.html
-- about-us.html
-- contact.html
-- member.html
+HALAMAN UTAMA SESUAI MOCKUP
+- index.html — Home / landing page
+- events.html — Activities & Events (filter kategori)
+- stores.html — Our Stores
+- community.html — Community & Member Hub
+- collaborate.html — Collaborate & Partnership Inquiry
 
-CATATAN PENTING
-- Ini prototype frontend HTML/CSS/JS statis, belum terhubung ke Laravel, Filament, CRM, database, atau sistem membership.
-- Form kontak dan pendaftaran hanya demo UI, belum mengirim data.
-- Login Member Area belum aktif dan tidak menyimpan password.
-- Data alamat toko dan daftar brand diambil dari mockup awal, perlu dikonfirmasi sebelum go-live.
-- Beberapa gambar merupakan gambar contoh dari Unsplash; ganti dengan aset resmi Makeupuccino.
-- Konten program kelas, artikel, dan event adalah contoh struktur konten, bukan pengumuman resmi.
-- Untuk production, implementasikan CMS, backend auth, validasi, SEO, optimasi aset, dan kebijakan privasi.
+HALAMAN PENDUKUNG YANG TETAP TERSEDIA
+- brands.html, beauty-classes.html, warehouse-sale.html
+- articles.html, article-detail.html, gallery.html
+- about-us.html, contact.html
 
 MEMBER AREA DEMO
 - Login: member@makeupuccino.com
 - Password: member123
-- Dashboard: member-dashboard.html
-- Riwayat belanja: member-shopping.html
-- Poin & rewards: member-points.html
-- Profil: member-profile.html
-- Login demo memakai localStorage browser; tombol logout menghapus status login demo.
-- Penukaran poin demo hanya dicatat di browser yang sama.
-- Data member, transaksi, saldo poin, tier, dan katalog reward seluruhnya fiktif.
+- member.html — Login / registrasi demo
+- member-dashboard.html — Dashboard
+- member-shopping.html — Riwayat belanja
+- member-points.html — Poin & rewards
+- member-profile.html — Profil
+- Login memakai localStorage browser. Data member, transaksi, saldo poin, tier, dan rewards fiktif.
 
-Update lokasi toko:
-- Makeupuccino Jatinangor telah diperbarui menjadi Makeupuccino Majalaya.
-- Alamat: Ruko Permata, Jl. Tengah No.B1, Majalaya, Kec. Majalaya, Kabupaten Bandung, Jawa Barat 40392.
+CATATAN
+- Ini prototype frontend HTML/CSS/JS statis, belum terhubung ke Laravel, Filament, CRM, database, atau sistem membership produksi.
+- Form partnership membuka aplikasi email (mailto), belum menyimpan ke server.
+- Form pendaftaran dan data event merupakan contoh UI. Tanggal, harga, kuota, alamat, dan jam buka perlu dikonfirmasi.
+- Link komunitas WhatsApp masih placeholder.
+- Beberapa gambar memakai aset contoh dari ZIP dan dapat diganti dengan foto resmi.
+- Untuk production: integrasikan CMS, backend authentication, API CRM/POS, validasi, keamanan, SEO, optimasi aset, dan kebijakan privasi.
+- Alamat Majalaya sebelumnya tetap ada pada halaman About Us.
 
-BEAUTY CLASS REGISTRATION
-- Halaman: beauty-classes.html
-- Program pilihan: PCA dan PFA.
-- Form pendaftaran membuka WhatsApp dengan isi pesan otomatis.
-- Nomor WhatsApp admin masih dummy: 6281234567890.
-- Untuk mengganti nomor, edit konstanta BEAUTY_CLASS_ADMIN_WA di assets/beauty-classes.js.
-- Gunakan format nomor internasional tanpa tanda +, spasi, atau strip.
-- Form ini tidak menyimpan pendaftaran ke database dan tidak mengunci kuota; admin melakukan konfirmasi melalui WhatsApp.
+Homepage update: hero Makeupuccino, Beauty Community & Enthusiast; ticket CTA links to warehousesale.sisterpuccino.com; Watch Aftermovie opens YouTube video NDCurTbEx74.
+
+
+DESIGN UPDATE
+Public pages updated to match the supplied Makeupuccino page mockups: homepage, Events, Stores, Community & Member, and Collaborate. Image artwork is temporary local SVG dummy artwork. Existing navbar, member navigation/login/logout demo behavior, and Member Area pages are retained. Inquiry form and event/community links are frontend demo placeholders and need backend/real URLs before production.
