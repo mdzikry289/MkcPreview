@@ -1,6 +1,0 @@
-(()=>{
-const KEY='makeupuccino_admin_content_v1';const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return {}}}
-function render(){let d=read(),services=document.querySelector('#collabServices'),partners=document.querySelector('#partnerLogoGrid');if(services&&Array.isArray(d.collaborate)){services.innerHTML=d.collaborate.map((x,i)=>`<article class="collab-service ${['pink','blue','yellow'][i%3]}"><div class="collab-service-copy"><span class="collab-category">${esc(x.category||'')}</span><h3>${esc(x.name||'')}</h3><p>${esc(x.description||'')}</p></div></article>`).join('')||'<p>Informasi layanan kolaborasi akan segera tersedia.</p>'}if(partners&&Array.isArray(d.partners)){partners.innerHTML=d.partners.map(x=>x.logo?`<div class="partner-logo-card"><img src="${esc(x.logo)}" alt="Logo ${esc(x.name)}" loading="lazy" onerror="this.parentElement.textContent='${esc(x.name)}';this.parentElement.classList.add('partner-wordmark-public')"></div>`:`<div class="partner-logo-card partner-wordmark-public">${esc(x.name)}</div>`).join('')||'<p>Informasi partner akan segera tersedia.</p>'}}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render();
-})();
