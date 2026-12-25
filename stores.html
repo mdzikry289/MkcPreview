@@ -1,1 +1,78 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Our Stores · Makeupuccino Admin</title><link rel="stylesheet" href="admin.css"></head><body data-page="stores"><div class="layout"><aside class="side"><div class="brand"><img src="../assets/logo-pink.png" alt="Makeupuccino"><span>Content Admin</span></div><div><div class="nav-label">WORKSPACE</div><nav class="nav"><a class="" href="index.html" data-permission="home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Overview</a><a class="" href="home.html" data-permission="home-settings"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h4"/></svg>Pengaturan Home</a><a class="" href="events.html" data-permission="events"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3"/></svg>Activities & Events</a><a class="active" href="stores.html" data-permission="stores"><svg viewBox="0 0 24 24"><path d="M3 10h18l-1.5-6h-15zM5 10v10h14V10M9 20v-6h6v6"/></svg>Our Stores</a><a class="" href="communities.html" data-permission="community"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6M23 11h-6"/></svg>Community & Member</a><a class="" href="collaborate.html" data-permission="collaborate"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>Collaborate</a><a class="" href="users.html" data-permission="users"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM19 8v6M22 11h-6"/></svg>Users & Roles</a></nav></div><div class="side-bottom">Makeupuccino Content Management<br>Admin workspace · Prototype</div></aside><main class="main"><header class="top"><div class="top-left">Admin Panel <span>/</span> Our Stores</div><div class="top-right"><a href="../index.html">Lihat Website ↗</a><div class="user-chip"><span class="avatar" id="user-avatar">A</span><span id="user-name">Admin</span></div><button class="logout" onclick="logout()">Keluar</button></div></header><div class="content"><div class="eyebrow">MAKEUPUCCINO · CONTENT MANAGEMENT</div><h1>Our Stores</h1><p class="muted">Kelola informasi cabang, alamat, fasilitas, dan tautan peta.</p><div class="notice">Perubahan tersimpan di browser ini (localStorage), belum tersinkron ke server atau perangkat lain.</div><section class="panel"><div class="bar"><div><h3>Daftar konten</h3><p class="hint">Edit atau tambahkan informasi yang ditampilkan pada website.</p></div><button class="btn" onclick="add()">＋ Tambah Store</button></div><div id="items" class="list"></div></section><div id="editorPanel" class="modal-overlay" aria-hidden="true"><form id="editor" class="form modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"></form></div></div></main></div><script src="admin.js"></script></body></html>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Our Stores — Makeupuccino</title><meta name="description" content="Discover Makeupuccino: beauty, community and experiences."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/site.css"></head><body><header class="site-header">
+ <div class="nav-wrap">
+  <a href="index.html" class="brandmark" aria-label="Makeupuccino Home"><img src="assets/logo-pink.png" alt="Makeupuccino"></a>
+  <nav class="desktop-nav" aria-label="Navigasi utama">
+   <a class="nav-link" href="index.html">Home</a>
+   <a class="nav-link" href="events.html">Activities &amp; Events</a>
+   <a class="nav-link" href="stores.html">Our Stores</a>
+   <a class="nav-link" href="community.html">Community &amp; Member</a>
+   <a class="nav-link" href="collaborate.html">Collaborate</a>
+  </nav>
+  <div class="nav-actions">
+   <a class="shop-nav-btn" href="https://linktr.ee/Makeupuccino?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAacJQWA4r8_PfkKZbzcOrKMCJ_DYazdlf9fvuKP8ua6gxmK8mpHlOz6Zc2UJdg_aem_HKY3F2hD_k1NcVkKQGRgBQ" target="_blank" rel="noopener noreferrer">Shop Now</a>
+   <button class="member-nav-btn" id="memberNavAction" type="button" onclick="memberNavAction()">Member Area</button>
+   <button class="nav-logout-btn" id="memberLogoutAction" type="button" onclick="memberLogoutFromNav()" hidden>Logout</button>
+   <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
+  </div>
+ </div>
+ <nav class="mobile-nav" id="mobileNav" aria-label="Navigasi mobile">
+  <a class="mobile-link" href="index.html">Home</a>
+  <a class="mobile-link" href="events.html">Activities &amp; Events</a>
+  <a class="mobile-link" href="stores.html">Our Stores</a>
+  <a class="mobile-link" href="community.html">Community &amp; Member</a>
+  <a class="mobile-link" href="collaborate.html">Collaborate</a>
+  <a class="mobile-shop-nav" href="https://linktr.ee/Makeupuccino?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAacJQWA4r8_PfkKZbzcOrKMCJ_DYazdlf9fvuKP8ua6gxmK8mpHlOz6Zc2UJdg_aem_HKY3F2hD_k1NcVkKQGRgBQ" target="_blank" rel="noopener noreferrer">Shop Now ↗</a>
+  <button class="mobile-member-nav" id="mobileMemberNavAction" type="button" onclick="memberNavAction()">Member Area</button>
+  <button class="mobile-logout-nav" id="mobileMemberLogoutAction" type="button" onclick="memberLogoutFromNav()" hidden>Logout</button>
+ </nav>
+</header><main><section class="section"><div class="wrap"><div class="page-intro"><span class="eyebrow">OUR STORES</span><h1>Kunjungi 4 Store Makeupuccino</h1><p>Bandung &amp; Bogor · Temukan Store Makeupuccino Terdekat</p></div><div class="grid grid-4 store-grid">
+ <article class="card store-card" data-region="bandung">
+  <img class="card-image" src="assets/store.svg" alt="Dummy foto Store Bengawan">
+  <div class="card-body">
+   <h3>Store Bengawan (Bandung)</h3>
+   <address>Jl. Bengawan No.15, Cihapit, Kec. Bandung Wetan, Kota Bandung, Jawa Barat 40114</address>
+   <p class="event-meta">Jam buka: 08:00–21:00</p>
+   <p class="event-meta">Fasilitas: PCA Room, Beauty Tester Bar, Makeup Station</p>
+   <div class="store-actions">
+    <a class="mini-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Jl.%20Bengawan%20No.15%2C%20Cihapit%2C%20Kec.%20Bandung%20Wetan%2C%20Kota%20Bandung%2C%20Jawa%20Barat%2040114" target="_blank" rel="noopener noreferrer">◎ Google Maps</a>
+    <a class="mini-btn" href="#">WhatsApp Store</a>
+   </div>
+  </div>
+ </article>
+ <article class="card store-card" data-region="bandung">
+  <img class="card-image" src="assets/store.svg" alt="Dummy foto Store Cimahi">
+  <div class="card-body">
+   <h3>Store Cimahi (Bandung)</h3>
+   <address>Ruko, Jl. Sangkuriang No.69, Cipageran, Kec. Cimahi Utara, Kota Cimahi, Jawa Barat 40511</address>
+   <p class="event-meta">Jam buka: 09:00–21:00</p>
+   <div class="store-actions">
+    <a class="mini-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ruko%2C%20Jl.%20Sangkuriang%20No.69%2C%20Cipageran%2C%20Kec.%20Cimahi%20Utara%2C%20Kota%20Cimahi%2C%20Jawa%20Barat%2040511" target="_blank" rel="noopener noreferrer">◎ Google Maps</a>
+    <a class="mini-btn" href="#">WhatsApp Store</a>
+   </div>
+  </div>
+ </article>
+ <article class="card store-card" data-region="bogor">
+  <img class="card-image" src="assets/store.svg" alt="Dummy foto Store Bogor">
+  <div class="card-body">
+   <h3>Store Bogor</h3>
+   <address>Jl. Bangbarung Raya Jl. Achmad Sobana No.10, RT.01/RW.15, RT01/RW15, Kec. Bogor Utara, Kota Bogor, Jawa Barat 16152</address>
+   <p class="event-meta">Jam buka: 09:00–21:00</p>
+   <div class="store-actions">
+    <a class="mini-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Jl.%20Bangbarung%20Raya%20Jl.%20Achmad%20Sobana%20No.10%2C%20RT.01%2FRW.15%2C%20RT01%2FRW15%2C%20Kec.%20Bogor%20Utara%2C%20Kota%20Bogor%2C%20Jawa%20Barat%2016152" target="_blank" rel="noopener noreferrer">◎ Google Maps</a>
+    <a class="mini-btn" href="#">WhatsApp Store</a>
+   </div>
+  </div>
+ </article>
+ <article class="card store-card" data-region="bandung">
+  <img class="card-image" src="assets/store.svg" alt="Dummy foto Store Majalaya">
+  <div class="card-body">
+   <h3>Store Majalaya</h3>
+   <address>Ruko Permata, Jl. Tengah No.B1, Majalaya, Kec. Majalaya, Kabupaten Bandung, Jawa Barat 40392</address>
+   <p class="event-meta">Jam buka: 09:00–21:00</p>
+   <div class="store-actions">
+    <a class="mini-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ruko%20Permata%2C%20Jl.%20Tengah%20No.B1%2C%20Majalaya%2C%20Kec.%20Majalaya%2C%20Kabupaten%20Bandung%2C%20Jawa%20Barat%2040392" target="_blank" rel="noopener noreferrer">◎ Google Maps</a>
+    <a class="mini-btn" href="#">WhatsApp Store</a>
+   </div>
+  </div>
+ </article>
+</div></div></section></main><footer class="site-footer"><div class="footer-top wrap"><div class="footer-brand"><img src="assets/logo-putih.png" alt="Makeupuccino"><p>Beauty, community &amp; experience. Temukan produk, inspirasi, pengalaman, dan komunitas beauty.</p></div><div><h4>Explore</h4><a href="index.html">Home</a><a href="events.html">Activities &amp; Events</a><a href="stores.html">Our Stores</a></div><div><h4>Community</h4><a href="community.html">Community &amp; Member</a><a href="member.html">Member Area</a></div><div><h4>Connect</h4><a href="collaborate.html">Collaborate</a><a href="https://linktr.ee/Makeupuccino?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio&amp;fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAacJQWA4r8_PfkKZbzcOrKMCJ_DYazdlf9fvuKP8ua6gxmK8mpHlOz6Zc2UJdg_aem_HKY3F2hD_k1NcVkKQGRgBQ" target="_blank" rel="noopener noreferrer">Shop Now ↗</a></div></div><div class="footer-bottom wrap"><span>© 2026 Makeupuccino. All rights reserved.</span><span>Beauty, community &amp; experience.</span></div></footer><script src="assets/site.js"></script></body></html>
