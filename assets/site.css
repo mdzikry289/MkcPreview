@@ -1,7 +1,7 @@
 
 :root{--pink:#e94f91;--pink-dark:#b92c69;--pink-soft:#fff0f6;--ink:#24212a;--muted:#77717c;--line:#f1dce6;--cream:#fffafc;--white:#fff;--shadow:0 18px 55px rgba(166,54,105,.11)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Plus Jakarta Sans",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.65}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button{font:inherit}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
-.site-header{height:82px;position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border-bottom:1px solid rgba(241,220,230,.8)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Plus Jakarta Sans",Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#fff0f6 0px,#fff8fb 220px,#fff 460px);line-height:1.65}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button{font:inherit}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+.site-header{height:82px;position:sticky;top:0;z-index:100;background:rgba(255,255,255,.82);backdrop-filter:blur(18px);border-bottom:1px solid rgba(241,220,230,.8)}
 .nav-wrap{height:100%;width:min(1240px,calc(100% - 44px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brandmark img{width:164px;height:48px;object-fit:contain}.desktop-nav{display:flex;align-items:center;gap:clamp(12px,1.55vw,23px)}
 .nav-link{font-size:12px;font-weight:800;letter-spacing:.045em;text-transform:uppercase;color:#514752;white-space:nowrap;transition:.2s}.nav-link:hover,.nav-link.active{color:var(--pink)}
@@ -184,3 +184,46 @@ body.home-page{padding-top:0!important;background:#fff8fb}
 .event-listing{position:relative;align-items:start;}
 .event-listing .event-card[hidden]{display:none!important;}
 .event-listing .event-card{opacity:1;transform:translateZ(0);will-change:transform,opacity;}
+/* Collaborate page refinements and dynamic partner logo wall */
+.collab-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}.collab-service{min-height:132px;padding:18px 20px}.collab-service-copy{min-width:0}.collab-service h3{font-size:1.02rem;line-height:1.4}.collab-service p{font-size:.88rem;line-height:1.65}.partner-strip{margin-top:44px;padding:34px 24px 38px;background:linear-gradient(110deg,#fff4f8,#fff9fc);border-top:1px solid #f1d5e1}.partner-strip h2{margin:0 0 22px;font-size:1.25rem;color:#45313b}.partner-logo-grid{display:flex;justify-content:center;align-items:center;gap:16px 24px;flex-wrap:wrap;max-width:1050px;margin:0 auto}.partner-logo-card{display:flex;align-items:center;justify-content:center;min-width:150px;min-height:76px;padding:14px 22px;background:#fff;border:1px solid #f0e2e9;border-radius:14px;box-shadow:0 7px 20px #783f5510}.partner-logo-card img{display:block;max-width:130px;max-height:48px;width:auto;height:auto;object-fit:contain}.partner-wordmark-public{font-size:1.2rem;font-weight:900;letter-spacing:-.04em;color:#393039}.inquiry-form{padding:26px 28px;border-radius:22px}.inquiry-form h3{font-size:1.2rem;margin-bottom:20px}.inquiry-form label{font-size:.86rem;line-height:1.5;margin-bottom:16px}.inquiry-form input,.inquiry-form select,.inquiry-form textarea{min-height:48px;margin-top:8px;padding:13px 15px;border-radius:12px;font-size:.92rem}.inquiry-form textarea{min-height:130px;resize:vertical}.inquiry-form .form-grid{column-gap:16px}.inquiry-form .full-btn{min-height:54px;border-radius:999px;font-size:.95rem;font-weight:800}.inquiry-form .form-note{font-size:.78rem;line-height:1.55;margin-top:14px}.inquiry-field>span{color:#c34479}.inquiry-choice{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.inquiry-choice label{display:flex;align-items:center;gap:7px;margin:0;padding:9px 12px;border:1px solid #ead8e1;border-radius:10px;background:#fff}.inquiry-choice input{width:auto;min-height:0;margin:0}@media(max-width:850px){.collab-layout{grid-template-columns:1fr}.partner-logo-card{min-width:125px}}@media(max-width:600px){.inquiry-form{padding:19px}.partner-logo-card{min-width:110px;min-height:64px;padding:10px}.partner-logo-card img{max-width:100px;max-height:40px}}
+.collab-category{display:inline-block;margin-bottom:7px;color:#a63f6b;font-size:.72rem;font-weight:850;letter-spacing:.04em;text-transform:uppercase}
+
+
+
+/* Collaborate inquiry form: refine fields without changing the original two-column page layout */
+.collaborate-page .collab-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start}
+.collaborate-page .collab-layout>div{min-width:0}
+.collaborate-page .inquiry-form{width:100%;box-sizing:border-box;padding:26px 28px;border:1px solid #eccbd9;border-radius:20px;background:#fff7fa;box-shadow:0 8px 22px rgba(141,71,96,.07)}
+.collaborate-page .inquiry-form h3{margin:0 0 22px;color:#30262c;font-size:1.22rem;line-height:1.35;letter-spacing:-.02em}
+.collaborate-page .inquiry-form .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;align-items:start}
+.collaborate-page .inquiry-form .inquiry-field{display:flex;flex-direction:column;gap:8px;min-width:0;margin:0 0 18px;color:#5f4c55;font-size:.88rem;font-weight:700;line-height:1.45}
+.collaborate-page .inquiry-form .form-grid .inquiry-field{margin:0}
+.collaborate-page .inquiry-form .inquiry-field--wide{grid-column:1/-1}
+.collaborate-page .inquiry-form input,.collaborate-page .inquiry-form select,.collaborate-page .inquiry-form textarea{display:block;box-sizing:border-box;width:100%;min-width:0;min-height:50px;margin:0;padding:12px 14px;border:1px solid #e3d5dc;border-radius:12px;background:#fff;color:#30272c;font:inherit;font-size:.92rem;font-weight:500;line-height:1.45;transition:border-color .18s ease,box-shadow .18s ease}
+.collaborate-page .inquiry-form textarea{min-height:116px;resize:vertical}
+.collaborate-page .inquiry-form input::placeholder,.collaborate-page .inquiry-form textarea::placeholder{color:#999096;font-weight:400}
+.collaborate-page .inquiry-form input:focus,.collaborate-page .inquiry-form select:focus,.collaborate-page .inquiry-form textarea:focus{outline:none;border-color:#c34a7e;box-shadow:0 0 0 3px rgba(195,74,126,.12)}
+.collaborate-page .inquiry-form .inquiry-field>span{color:#c34479}
+.collaborate-page .inquiry-form .full-btn{display:block;width:100%;min-height:54px;margin-top:24px;border:0;border-radius:999px;font-size:.98rem;font-weight:800;box-shadow:0 6px 16px rgba(196,57,121,.13)}
+.collaborate-page .inquiry-form .form-note{margin:12px 0 0;color:#887982;font-size:.78rem;line-height:1.55;text-align:center}
+@media(max-width:900px){.collaborate-page .collab-layout{grid-template-columns:1fr;gap:24px}}
+@media(max-width:600px){.collaborate-page .inquiry-form{padding:20px 18px;border-radius:17px}.collaborate-page .inquiry-form .form-grid{grid-template-columns:minmax(0,1fr);gap:15px}.collaborate-page .inquiry-form .inquiry-field--wide{grid-column:auto}.collaborate-page .inquiry-form .full-btn{min-height:52px;font-size:.92rem}}
+
+
+/* Inquiry form controls: inline required marker and custom select treatment */
+.collaborate-page .inquiry-form .inquiry-field{display:block;min-width:0;margin:0 0 18px;color:#5f4c55;font-size:.88rem;font-weight:700;line-height:1.45}
+.collaborate-page .inquiry-form .inquiry-label-text{display:block;margin:0 0 8px;white-space:normal}
+.collaborate-page .inquiry-form .inquiry-required{display:inline!important;color:#c34479!important;font-weight:850;margin-left:2px}
+.collaborate-page .inquiry-form input,.collaborate-page .inquiry-form textarea,.collaborate-page .inquiry-form select{font-family:inherit;appearance:none;-webkit-appearance:none}
+.collaborate-page .inquiry-form select{padding-right:48px;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%237b6872' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:18px 18px;cursor:pointer}
+.collaborate-page .inquiry-form select:hover{border-color:#d8a9bf}
+.collaborate-page .inquiry-form select:focus-visible{outline:none;border-color:#c34a7e;box-shadow:0 0 0 3px rgba(195,74,126,.13)}
+.collaborate-page .inquiry-form input:hover,.collaborate-page .inquiry-form textarea:hover{border-color:#d8a9bf}
+.collaborate-page .inquiry-form .form-grid{row-gap:18px}
+@media(max-width:600px){.collaborate-page .inquiry-form .inquiry-label-text{margin-bottom:7px}}
+
+/* Global page background consistency: Events and Community use the same body canvas as Stores and Collaborate. */
+.page-events,
+.community-page {
+  background: transparent !important;
+}

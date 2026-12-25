@@ -2,37 +2,36 @@ function toggleMenu(){const nav=document.getElementById('mobileNav');const btn=d
 function filterCards(group,value){document.querySelectorAll(`[data-group="${group}"]`).forEach(el=>{el.hidden=value!=='all'&&el.dataset.category!==value})}
 function demoSubmit(event){event.preventDefault();const form=event.target;const msg=form.querySelector('.form-result');if(msg){msg.hidden=false;msg.textContent='Terima kasih! Ini masih demo HTML. Hubungkan formulir ke backend/API sebelum website dipublikasikan.'}form.reset()}
 
-// Aftermovie 2026: Drive preview is stopped automatically after 20 seconds.
-let aftermovie2026Timer = null;
-const AFTERMOVIE_2026_PREVIEW_URL = 'https://drive.google.com/file/d/1V9PFcoMEQhPy7mVJMW7qxlXTh_3RuQjC/preview?autoplay=1';
+// Home media settings: hero is a 20-second looping preview; aftermovie CTA plays the full Drive video.
+const HOME_CONTENT_KEY='makeupuccino_admin_content_v1';
+const HOME_MEDIA_DEFAULTS={heroVideo:'assets/hero-warehouse-sale.mp4',aftermovieUrl:'https://drive.google.com/file/d/1V9PFcoMEQhPy7mVJMW7qxlXTh_3RuQjC/view?usp=sharing'};
+function readHomeMedia(){try{const saved=JSON.parse(localStorage.getItem(HOME_CONTENT_KEY)||'{}');return {...HOME_MEDIA_DEFAULTS,...(saved.home||{})}}catch(e){return HOME_MEDIA_DEFAULTS}}
+function drivePreviewUrl(url){const raw=(url||'').trim();const m=raw.match(/drive\.google\.com\/file\/d\/([^/]+)/);if(m)return `https://drive.google.com/file/d/${m[1]}/preview`;return raw}
+let aftermovieFullUrl=HOME_MEDIA_DEFAULTS.aftermovieUrl;
+function applyHomeMediaSettings(){const cfg=readHomeMedia();aftermovieFullUrl=cfg.aftermovieUrl||HOME_MEDIA_DEFAULTS.aftermovieUrl;const video=document.querySelector('.hero-background-video');if(video&&cfg.heroVideo){const source=video.querySelector('source');if(source&&source.getAttribute('src')!==cfg.heroVideo){source.src=cfg.heroVideo;video.load()}}}
 function openAftermovie2026(){
   const dialog=document.getElementById('aftermovie2026Dialog');
   const frame=document.getElementById('aftermovie2026Frame');
   const note=document.getElementById('aftermovie2026Note');
   if(!dialog||!frame)return;
-  if(aftermovie2026Timer)window.clearTimeout(aftermovie2026Timer);
-  note.textContent='Preview video akan diputar maksimal 20 detik.';
-  frame.src=AFTERMOVIE_2026_PREVIEW_URL;
+  const cfg=readHomeMedia();aftermovieFullUrl=cfg.aftermovieUrl||HOME_MEDIA_DEFAULTS.aftermovieUrl;
+  frame.src=drivePreviewUrl(aftermovieFullUrl);
+  if(note)note.textContent='Aftermovie lengkap — video diputar tanpa batas 20 detik.';
+  const link=dialog.querySelector('.aftermovie-preview-actions a');if(link)link.href=aftermovieFullUrl;
   if(!dialog.open)dialog.showModal();
-  aftermovie2026Timer=window.setTimeout(()=>{
-    frame.src='about:blank';
-    note.textContent='Preview 20 detik selesai. Klik “Tonton video lengkap di Google Drive” untuk menonton seluruh aftermovie.';
-    aftermovie2026Timer=null;
-  },20000);
 }
 function closeAftermovie2026(){
   const dialog=document.getElementById('aftermovie2026Dialog');
   const frame=document.getElementById('aftermovie2026Frame');
-  if(aftermovie2026Timer){window.clearTimeout(aftermovie2026Timer);aftermovie2026Timer=null;}
   if(frame)frame.src='about:blank';
   if(dialog&&dialog.open)dialog.close();
 }
 document.addEventListener('DOMContentLoaded',()=>{
+  applyHomeMediaSettings();
+  const hero=document.querySelector('.hero-background-video');
+  if(hero){hero.addEventListener('timeupdate',()=>{if(hero.duration>20&&hero.currentTime>=20){hero.currentTime=0;hero.play().catch(()=>{})}})}
   const dialog=document.getElementById('aftermovie2026Dialog');
-  if(dialog){
-    dialog.addEventListener('click',e=>{if(e.target===dialog)closeAftermovie2026();});
-    dialog.addEventListener('cancel',()=>closeAftermovie2026());
-  }
+  if(dialog){dialog.addEventListener('click',e=>{if(e.target===dialog)closeAftermovie2026()});dialog.addEventListener('cancel',()=>closeAftermovie2026())}
 });
 
 // Shared demo session state across the public site and all Member Area pages.
