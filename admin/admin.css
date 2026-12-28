@@ -59,3 +59,25 @@ body.modal-open{overflow:hidden}
 }
 
 .home-settings-form{display:grid;gap:13px}.home-settings-form .panel-head{margin-bottom:2px}.home-settings-form label{display:grid;gap:8px;font-size:13px;font-weight:750;color:#594d57}.home-settings-form hr{width:100%;border:0;border-top:1px solid var(--line);margin:8px 0}.home-video-preview{position:relative;width:min(620px,100%);aspect-ratio:16/9;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#21151d}.home-video-preview video{width:100%;height:100%;object-fit:contain}.home-video-preview span{position:absolute;left:12px;top:10px;padding:5px 9px;border-radius:99px;background:#241722aa;color:white;font-size:11px}.home-form-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}@media(max-width:600px){.home-form-actions{flex-direction:column-reverse}.home-form-actions .btn{width:100%}}.partner-admin-panel{margin-top:22px}.partner-admin-panel .item small{white-space:normal}.partner-editor-card{width:min(680px,100%)}.inquiry-tracking-card{width:min(1120px,100%);display:grid;grid-template-columns:1fr}.tracking-table-wrap{width:100%;overflow:auto;border:1px solid var(--line);border-radius:14px}.tracking-table{width:100%;border-collapse:collapse;min-width:760px}.tracking-table th,.tracking-table td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;vertical-align:top}.tracking-table th{background:#fff7fa;color:#8e3b65}.tracking-table td button{padding:6px 9px}.tracking-detail{max-width:260px;white-space:pre-wrap;color:var(--muted)}.partner-logo-preview{width:54px;height:42px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px}.partner-wordmark{display:inline-flex;align-items:center;justify-content:center;min-width:54px;height:42px;padding:0 10px;background:#fff5f9;border:1px solid #f0d5e1;border-radius:8px;color:#96365f;font-weight:850;font-size:12px}.inquiry-tracking-card .end{display:flex;justify-content:flex-end;gap:10px}
+
+/* Per-event registration form builder */
+.activity-registration-modal{width:min(900px,100%)!important;max-height:calc(100vh - 48px);overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#registrationPanel{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:24px;background:rgba(38,20,31,.48);backdrop-filter:blur(5px);overflow:auto}
+#registrationPanel.is-open{display:grid;animation:activityFadeIn .18s ease both}
+#registrationPanel .modal-card{background:#fff;border:1px solid #f0e3ea;border-radius:20px;padding:26px;box-shadow:0 24px 80px rgba(35,15,27,.2)}
+#registrationPanel .modal-head{grid-column:1/-1}
+#registrationPanel .modal-head h2{margin:5px 0 2px;font-size:23px}
+#registrationPanel label{display:grid;gap:7px;font-size:12px;font-weight:750;color:#594d57}
+#registrationPanel input,#registrationPanel select,#registrationPanel textarea{width:100%;padding:11px 12px;border:1px solid #e7dce2;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:13px;outline:none}
+#registrationPanel textarea{min-height:82px;resize:vertical}
+#registrationPanel .activity-fields-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px;border-top:1px solid var(--line)}
+.activity-field-list{display:grid;gap:10px;grid-column:1/-1}
+.activity-field-row{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff}
+.activity-field-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.activity-field-top .actions{flex-wrap:wrap}
+.activity-field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.activity-field-grid .wide{grid-column:1/-1}
+#registrationPanel .activity-required{display:flex;align-items:center;gap:8px;font-weight:650}
+#registrationPanel .activity-required input{width:16px;height:16px;accent-color:var(--brand)}
+@keyframes activityFadeIn{from{opacity:0}to{opacity:1}}
+@media(max-width:650px){.activity-registration-modal{grid-template-columns:1fr!important;padding:18px!important}.activity-field-grid{grid-template-columns:1fr}.activity-field-grid .wide{grid-column:auto}.activity-field-top{align-items:flex-start;flex-direction:column}.activity-field-top .actions{width:100%}#registrationPanel{padding:10px}}

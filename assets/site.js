@@ -73,3 +73,21 @@ function syncActiveNavigation(){
   });
 }
 document.addEventListener('DOMContentLoaded',()=>{syncMemberNavigation();syncActiveNavigation();});
+
+function renderHomeCommunityCards(){
+  const grid=document.getElementById('homeCommunityGrid');
+  if(!grid)return;
+  const fallback=[
+    {name:'Sisterpuccino',count:'1.500+',description:'Ruang hangat untuk beauty besties saling terhubung, berbagi cerita, rekomendasi produk, dan pengalaman seru bersama Makeupuccino.'},
+    {name:'Sistercreator',count:'850+',description:'Tempat berkumpulnya content creator untuk berkarya, berkolaborasi, bertukar inspirasi, dan mengembangkan kreativitas di dunia beauty.'},
+    {name:'Mommypuccino',count:'650+',description:'Komunitas para ibu yang ingin tetap #GlowTogether melalui sharing seputar beauty, self-care, parenting, dan keseharian.'},
+    {name:'Jastiper Makeupuccino',count:'1.200+',description:'Hub untuk jastiper dan beauty shopper mendapatkan informasi produk, update promo, restock, serta aktivitas belanja Makeupuccino.'},
+    {name:'Membership',count:'3.000+',description:'Jadi bagian dari Makeupuccino Member untuk menikmati poin belanja, penawaran khusus, dan informasi aktivitas eksklusif. Pendaftaran langsung di store.'}
+  ];
+  let items=fallback;
+  try{const saved=JSON.parse(localStorage.getItem('makeupuccino_admin_content_v1')||'{}');if(Array.isArray(saved.communities)&&saved.communities.length&&!saved.communities.some(c=>['Skincare Enthusiast Hub','Makeup Lovers Club','Sport & Wellness Squad','Jastiper & VIP Shopper'].includes(c.name)))items=saved.communities;}catch(e){}
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const tones=['','blue','yellow','', 'blue'];
+  grid.innerHTML=items.map((item,i)=>`<article class="card community-card"><img class="card-image" src="assets/community.svg" alt="${esc(item.name)}"><div class="card-body"><h3>${esc(item.name)}</h3><span class="member-count ${tones[i%tones.length]}">${esc(item.count||'')} Members</span><p>${esc(item.description||'')}</p></div></article>`).join('');
+}
+document.addEventListener('DOMContentLoaded',renderHomeCommunityCards);
